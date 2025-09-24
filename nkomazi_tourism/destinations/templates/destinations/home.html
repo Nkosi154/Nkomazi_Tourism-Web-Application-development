@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Explore Nkomazi & Mbombela</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        .intro {
+            margin-bottom: 30px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px;
+            margin: 0 auto 40px;
+            width: 70%;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        form label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        form input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        form button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .destination {
+            background-color: #fff;
+            margin: 20px auto;
+            padding: 20px;
+            width: 70%;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .destination img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        p {
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <h1>Explore Nkomazi & Mbombela</h1>
+    <div class="intro">
+        <p>Your adventure starts here!</p>
+        <ul style="list-style: none; padding: 0;">
+            <li>🌍 Discover beautiful destinations</li>
+            <li>🏨 Book local accommodations</li>
+            <li>🧭 Connect with local guides</li>
+        </ul>
+    </div>
+
+    <!-- Search Form -->
+    <form method="GET" action="{% url 'search_results' %}">
+        <label for="destination">Destination:</label>
+        <input type="text" name="destination" id="destination" placeholder="e.g. KaMhlushwa">
+
+        <label for="checkin">Check-in:</label>
+        <input type="date" name="checkin" id="checkin">
+
+        <label for="checkout">Check-out:</label>
+        <input type="date" name="checkout" id="checkout">
+
+        <label for="guests">Guests:</label>
+        <input type="number" name="guests" id="guests" min="1" value="1">
+
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- Destination Listings -->
+    {% for destination in destinations %}
+        <div class="destination">
+            <h2>{{ destination.name }}</h2>
+            {% if destination.image %}
+                <img src="{{ destination.image.url }}" alt="{{ destination.name }}">
+            {% endif %}
+            <p>{{ destination.description }}</p>
+            <p><strong>Location:</strong> {{ destination.location }}</p>
+            <p><strong>Price:</strong> R{{ destination.price }}</p>
+        </div>
+    {% empty %}
+        <p>No destinations available yet.</p>
+    {% endfor %}
+</body>
+</html>
